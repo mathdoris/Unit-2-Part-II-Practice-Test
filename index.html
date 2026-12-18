@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Mahwah Math Desk: Unit 2 Part II Review Lab</title>
+<style>
+:root{--bg:#f4f1ea;--paper:#fffdf8;--ink:#1e2229;--muted:#5d6470;--line:#ddd6c8;--acc:#b0382b;--acc2:#1f4e79;--ok:#1d7a46;--okbg:#e5f4ea;--no:#a3321f;--nobg:#fbe9e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--paper:#1f2228;--ink:#e8e6e1;--muted:#a3a9b3;--line:#353a43;--acc:#ec7a6a;--acc2:#8ab8e8;--ok:#72d39c;--okbg:#17301f;--no:#f29a88;--nobg:#3a1f1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+.wrap{max-width:840px;margin:0 auto;padding:18px 16px 80px}
+h1{text-align:center;margin:6px 0 2px;font-size:clamp(26px,6vw,40px)}
+.dek{text-align:center;color:var(--muted);font-style:italic;margin-bottom:10px}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);font:600 14px system-ui,sans-serif;display:flex;justify-content:space-between;z-index:3}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+section h2{margin:0 0 4px;font-size:22px;color:var(--acc2)}
+.mw{font:14.5px/1.5 system-ui,sans-serif;border-left:3px solid var(--acc);padding:6px 12px;margin:8px 0;background:color-mix(in srgb,var(--acc) 7%,transparent)}.mw a{color:var(--acc2)}
+details{font:14.5px/1.5 system-ui,sans-serif;background:color-mix(in srgb,var(--acc2) 8%,transparent);border-radius:8px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc2)}
+.desmos-guide{margin-top:10px;display:grid;gap:14px}
+.d-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px}
+.d-card h4{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.d-steps{margin:0 0 10px 18px;padding:0;font-size:13.5px}
+.d-steps li{margin-bottom:4px}
+.d-mock{border:1px solid #c4cbd4;border-radius:6px;overflow:hidden;background:#fff;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.d-top{background:#2f343c;color:#fff;padding:5px 10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.d-body{display:flex;flex-wrap:wrap}
+.d-left{flex:1 1 250px;border-right:1px solid #dcdcdc;background:#f7f8fa}
+.d-row{padding:8px 10px;border-bottom:1px solid #e2e4e8;display:flex;align-items:flex-start;gap:8px}
+.d-num{color:#777;font-size:11px;min-width:14px;padding-top:2px}
+.d-expr{flex:1}
+.d-math{font-family:"Times New Roman",serif;font-size:14.5px;margin-bottom:4px}
+.d-ans{text-align:right;font-weight:700;color:#1f4e79;background:#eef3f9;padding:2px 6px;border-radius:4px;display:inline-block;float:right}
+.d-check{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:#333}
+.d-box{display:inline-block;width:13px;height:13px;background:#2d70b3;color:#fff;text-align:center;line-height:13px;border-radius:2px;font-size:10px;font-weight:bold}
+.d-inputs{display:flex;gap:12px;margin-top:4px;font-size:12px}
+.d-in{border-bottom:1.5px solid #2d70b3;padding:0 6px;font-weight:600}
+.d-right{flex:1 1 260px;padding:8px;display:flex;align-items:center;justify-content:center;background:#fff;min-height:145px}
+.d-tbl{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center}
+.d-tbl th{background:#eceff3;border:1px solid #d0d5dd;padding:4px;font-weight:600}
+.d-tbl td{border:1px solid #d0d5dd;padding:4px}
+.q{border-top:1px dashed var(--line);padding:12px 0 4px;font-family:system-ui,sans-serif;font-size:15.5px}
+.qn{font-weight:700;color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--nobg);border-color:var(--no)}
+input.num{font:inherit;padding:5px 8px;width:130px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button.chk{font:600 14px system-ui,sans-serif;background:var(--acc2);color:#fff;border:0;border-radius:8px;padding:7px 14px;margin-left:6px;cursor:pointer}
+.more{font:600 13px system-ui,sans-serif;background:none;color:var(--acc2);border:1px solid var(--acc2);border-radius:8px;padding:5px 12px;margin:10px 8px 0 0;cursor:pointer}.tag{font:700 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--acc2);color:var(--paper);border-radius:4px;padding:2px 6px}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:14.5px}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ex{color:var(--ink);margin-top:3px}
+#final{display:none;text-align:center}#final.show{display:block}#final .big{font-size:40px;font-weight:700;color:var(--acc)}
+.small{font:13px system-ui,sans-serif;color:var(--muted)}
+.d-shot{margin-top:10px;border:1px solid #b8bec8;border-radius:7px;overflow:hidden;background:#fff;color:#1a1d21;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12.5px;box-shadow:0 3px 10px rgba(0,0,0,0.10)}
+.d-shot-hdr{background:#272b30;color:#f3f4f6;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;border-bottom:1px solid #181a1d}
+.d-shot-hdr .d-logo{display:flex;align-items:center;gap:7px}
+.d-shot-hdr .d-pill-btn{background:#2d70b3;color:#fff;padding:1px 7px;border-radius:3px;font-size:10.5px}
+.d-shot-main{display:flex;flex-wrap:wrap;background:#fff}
+.d-shot-list{flex:1 1 285px;border-right:1px solid #d1d5db;background:#f8f9fa}
+.d-shot-subhdr{background:#eef0f3;border-bottom:1px solid #d8dce3;padding:3px 8px;display:flex;align-items:center;gap:8px;color:#555;font-size:11px}
+.d-shot-row{display:flex;border-bottom:1px solid #dcdfe4;background:#fff;min-height:40px}
+.d-shot-gutter{width:28px;background:#f1f3f5;border-right:1px solid #e1e4e8;display:flex;flex-direction:column;align-items:center;padding:5px 2px;gap:4px;color:#6b7280;font-size:10.5px;user-select:none}
+.d-dot{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700}
+.d-dot.blue{background:#2d70b3}.d-dot.red{background:#c74440}.d-dot.green{background:#388c46}.d-dot.purple{background:#6042a6}.d-dot.gray{background:#9ca3af}
+.d-shot-cell{flex:1;padding:6px 9px;display:flex;flex-direction:column;justify-content:center}
+.d-shot-expr{font-family:"Times New Roman",Georgia,serif;font-size:15px;color:#111;line-height:1.3}
+.d-shot-expr sub,.d-shot-expr sup{font-size:10.5px}
+.d-shot-out-wrap{display:flex;justify-content:flex-end;margin-top:4px}
+.d-shot-out{background:#f3f4f6;border:1px solid #d1d5db;border-radius:4px;padding:2px 8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;font-size:12.5px;color:#111}
+.d-shot-cdf{margin-top:5px;padding-top:5px;border-top:1px dashed #e5e7eb;font-size:11.5px;color:#374151}
+.d-shot-cdf-chk{display:flex;align-items:center;gap:5px;font-weight:600;color:#1f2937;margin-bottom:4px}
+.d-shot-chkbox{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:#2d70b3;color:#fff;border-radius:2px;font-size:9.5px}
+.d-shot-bounds{display:flex;gap:12px;align-items:center}
+.d-shot-inp{display:inline-block;min-width:34px;border-bottom:1.5px solid #2d70b3;text-align:center;font-weight:600;color:#111;padding:0 4px;background:#f8fafc}
+.d-shot-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:2px 0}
+.d-shot-table th{background:#eef1f5;border:1px solid #cbd2d9;padding:3px 6px;font-family:"Times New Roman",serif;font-size:13.5px;font-weight:700;color:#111;text-align:center}
+.d-shot-table td{border:1px solid #d8dee4;padding:3px 6px;text-align:center;font-family:-apple-system,sans-serif;font-size:12px;background:#fff}
+.d-shot-plot{flex:1 1 250px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;min-height:145px}
+
+.d-shot-row.active .d-shot-gutter{background:#2d70b3;color:#fff;border-right-color:#2d70b3}
+.d-shot-card-box{border:1px solid #2d70b3;border-radius:4px;background:#fff;margin:2px 0;padding:6px 8px;box-shadow:0 0 0 1px rgba(45,112,179,.15)}
+.d-shot-fn{font-family:"Times New Roman",Georgia,serif;font-size:16px;color:#111}
+.d-shot-sublbl{font-size:10.5px;color:#6b7280;margin-top:1px}
+.d-sec-hdr{font-size:11.5px;font-weight:600;color:#6b7280;margin:7px 0 3px;display:flex;align-items:center;gap:4px}
+.d-region-lbl{font-size:9.5px;letter-spacing:.04em;color:#6b7280;text-transform:uppercase;margin:2px 0 4px}
+.d-region-tabs{display:inline-flex;border:1px solid #b8bec8;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.d-region-tabs span{padding:2px 7px;font-size:11px;color:#374151;background:#fff;border-right:1px solid #d1d5db}
+.d-region-tabs span:last-child{border-right:0}
+.d-region-tabs span.on{background:#e6f0fa;border-color:#2d70b3;color:#1f4e79;font-weight:600}
+.d-cdf-line{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12.5px;font-family:"Times New Roman",serif}
+.d-cdf-box{display:inline-block;min-width:34px;border-bottom:1.5px solid #9ca3af;text-align:center;font-family:system-ui,sans-serif;font-size:11.5px;color:#374151;padding:0 3px}
+.d-cdf-val{background:#f3f4f6;border:1px solid #c4cbd4;border-radius:3px;padding:1px 6px;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;color:#111}
+.d-sum-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:3px}
+.d-sum-tbl td{border:1px solid #b8bec8;padding:3px 7px}
+.d-sum-tbl td:first-child{background:#e5e7eb;color:#1f2937;width:56%}
+.d-sum-tbl td:last-child{background:#fff;color:#111;font-weight:600}
+
+code.k{background:color-mix(in srgb,var(--ink) 10%,transparent);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="small" style="text-align:center;letter-spacing:.15em;text-transform:uppercase;color:var(--acc)">Mahwah, New Jersey · Home of the Thunderbirds</div><h1>The Mahwah Math Desk</h1>
+<div class="dek">Discrete &amp; Binomial Random Variables · Normal Distributions · Sampling Distributions</div>
+<div class="bar"><span id="prog">0 / 0 answered</span><span id="score">First-try score: 0</span></div>
+<div id="cases"></div>
+<section id="final"><h2>Review complete</h2><div class="big" id="fs"></div><p>Revisit the Quick Notes &amp; Desmos Guides for any section where you missed questions.</p></section>
+</div>
+<script>
+const S=[
+{t:"2E · Discrete Random Variables",
+m:"Kyle Teel grew up playing baseball in Mahwah and graduated from Mahwah High School as the 2020 NJ Gatorade Player of the Year. The Virginia catcher went 14th overall to the Red Sox in 2023, was traded to the Chicago White Sox, and debuted in the majors on June 6, 2025 (1-for-2 with two walks). His younger brother Aidan Teel (Mahwah class of 2022) followed him to Virginia, then Mississippi State, and was drafted by the Minnesota Twins in the 11th round (No. 317 overall) in 2026. Mahwah is also on the other side of Kyle’s battery: Rod Larson (Mahwah class of 2007, brother of Mr. Larson) is the White Sox’s Director of Pitching Strategy. His job is analytics: he uses data tools like Rapsodo and high-speed cameras to help the pitchers Kyle catches fine-tune their deliveries. The probabilities below are made-up practice numbers, not Kyle’s real stats.",
+n:`<p>A valid distribution has every probability in [0, 1] and probabilities that sum to 1. Mean: <b>&mu; = &Sigma; x&middot;P(x)</b>. SD: <b>&sigma; = &radic;&Sigma; (x&minus;&mu;)&sup2;&middot;P(x)</b>. Interpret the mean as a long-run average over many, many trials, not what happens on one trial. Median = smallest value where cumulative probability reaches 0.5 or more.</p>
+<div class="desmos-guide">
+  <div class="d-card">
+    <h4>Desmos How-To: Mean (&mu;) &amp; Standard Deviation (&sigma;) of a Discrete Random Variable</h4>
+    <ol class="d-steps">
+      <li>Click the <b>+</b> button (top left in Desmos) &rarr; <b>Table</b>. Enter outcomes in <code class="k">x1</code> and probabilities in <code class="k">y1</code>.</li>
+      <li>In expression line 2, type <code class="k">m = total(x1 * y1)</code> to get the expected value (&mu;).</li>
+      <li>In expression line 3, type <code class="k">s = sqrt(total((x1 - m)^2 * y1))</code> to get the standard deviation (&sigma;).</li>
+    </ol>
+    <div class="d-mock">
+      <div class="d-top"><span>desmos | Graphing Calculator</span><span>Example: RBI Distribution</span></div>
+      <div class="d-body">
+        <div class="d-left">
+          <div class="d-row"><span class="d-num">1</span><div class="d-expr">
+            <table class="d-tbl"><tr><th>x<sub>1</sub></th><th>y<sub>1</sub></th></tr><tr><td>1</td><td>0.2</td></tr><tr><td>2</td><td>0.5</td></tr><tr><td>3</td><td>0.3</td></tr></table>
+          </div></div>
+          <div class="d-row"><span class="d-num">2</span><div class="d-expr"><div class="d-math"><i>m</i> = total(<i>x</i><sub>1</sub> &middot; <i>y</i><sub>1</sub>)</div><span class="d-ans">= 2.1</span></div></div>
+          <div class="d-row"><span class="d-num">3</span><div class="d-expr"><div class="d-math"><i>s</i> = &radic;(total((<i>x</i><sub>1</sub> &minus; <i>m</i>)<sup>2</sup> &middot; <i>y</i><sub>1</sub>))</div><span class="d-ans">= 0.7</span></div></div>
+        </div>
+        <div class="d-right">
+          <svg width="230" height="125" viewBox="0 0 230 125">
+            <line x1="25" y1="105" x2="215" y2="105" stroke="#888" stroke-width="1.5"/>
+            <line x1="25" y1="15" x2="25" y2="105" stroke="#888" stroke-width="1.5"/>
+            <circle cx="65" cy="75" r="4.5" fill="#2d70b3"/>
+            <circle cx="120" cy="30" r="4.5" fill="#2d70b3"/>
+            <circle cx="175" cy="60" r="4.5" fill="#2d70b3"/>
+            <line x1="125.5" y1="15" x2="125.5" y2="105" stroke="#b0382b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="129" y="25" font-size="10" fill="#b0382b" font-weight="bold">&mu; = 2.1</text>
+            <text x="62" y="118" font-size="10" fill="#444">1</text>
+            <text x="117" y="118" font-size="10" fill="#444">2</text>
+            <text x="172" y="118" font-size="10" fill="#444">3</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+q:[
+{q:"Suppose X = number of hits Kyle Teel gets in a game, with P(0)=0.35, P(1)=0.40, P(3)=0.05 (made-up practice numbers). Find P(X = 2).",a:0.2,tol:.005,ex:`Probabilities must sum to 1:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:"1 &minus; (0.35 + 0.40 + 0.05)",out:"0.2"}]})}`},
+{q:"X = number of walks Kyle Teel draws in a game (0, 1, 2, or 3). Which could be its distribution?",o:["0.2, 0.3, 0.4, 0.2","0.1, 0.4, 0.3, 0.2","0.5, 0.3, 0.4, −0.2","0.25, 0.25, 0.25, 0.15"],a:1,ex:"Only B has all values between 0 and 1 and a sum of 1. A sums to 1.1, C has a negative probability (even though it sums to 1), and D sums to 0.9."},
+{q:"Suppose Kyle Teel’s expected number of hits per game is μ = 1.1. Which interpretation is correct?",o:["He gets exactly 1.1 hits every game.","He will get 1.1 hits in his next game.","Over many, many games, his average will be about 1.1 hits per game.","He gets 1 hit in about half of his games."],a:2,ex:"The mean is a long-run average. It doesn’t have to be a possible value, and you should not round it."},
+{q:"In games where Kyle Teel drives in at least one run, X = his RBIs takes values 1, 2, 3 with probabilities 0.2, 0.5, 0.3 (made up). Find the standard deviation of X.",a:0.7,tol:.01,ex:`Enter outcomes in <b>x<sub>1</sub></b> and probabilities in <b>y<sub>1</sub></b>, then type the formulas for mean (<i>m</i>) and standard deviation (<i>s</i>):${dShot({badge:"discretedist Summary",distCard:true,rows:[{dot:"red",expr:"discretedist([1, 2, 3], [0.2, 0.5, 0.3])",dist:{sub:"values, weights",region:"Inner",lo:1,hi:3,prob:1,summary:[["Mean","2.1"],["Median","2"],["Standard Deviation","0.7"],["Variance","0.49"]]}}],plot:dPlotDiscrete([1,2,3],[0.2,0.5,0.3],2.1,0.7)})}`},
+{q:"Using the hits distribution P(0)=0.35, P(1)=0.40, P(2)=0.20, P(3)=0.05, what is Kyle Teel’s median number of hits?",o:["0","1","2","3"],a:1,ex:"Cumulative: 0.35 at 0, then 0.75 at 1. 1 is the smallest value whose cumulative probability reaches 0.5 or more."}]},
+
+{t:"2F · Binomial Distributions",
+m:"Kent Culuko scored 2,780 points at Mahwah High (class of 1991), second in Bergen County boys’ basketball history behind East Rutherford’s Les Cason (2,871). At James Madison he hit the 1994 CAA tournament buzzer-beater over Old Dominion (77–76) and went into the JMU Athletics Hall of Fame in 2013. His specialty was the three-pointer, which is perfect binomial territory.",
+n:`<p><b>BINS:</b> Binary outcomes, Independent trials, Number of trials fixed, Same probability. Formula: <b>P(X = x) = nCr(n, x)&middot;p<sup>x</sup>(1&minus;p)<sup>n&minus;x</sup></b>. Mean = <b>np</b>, SD = <b>&radic;(np(1&minus;p))</b>. 10% condition: sampling without replacement is approximately independent if n &le; 10% of N. Shape: symmetric if p is near 0.5, right-skewed if p is small, left-skewed if p is large.</p>
+<div class="desmos-guide">
+  <div class="d-card">
+    <h4>Desmos How-To: Exact &amp; Cumulative Binomial Probabilities</h4>
+    <ol class="d-steps">
+      <li>Type <code class="k">binomialdist(n, p)</code> and open <b>Cumulative Probability</b>.</li>
+      <li>Pick the <b>REGION</b> tab that matches your inequality:
+        <ul>
+          <li><b>Right</b> gives <code class="k">P(x &ge; a)</code> (one bound).</li>
+          <li><b>Left</b> gives <code class="k">P(x &le; b)</code> (one bound).</li>
+          <li><b>Inner</b> gives <code class="k">P(a &le; x &le; b)</code> (use <code class="k">k &le; x &le; k</code> for exact <code class="k">P(X = k)</code>).</li>
+        </ul>
+      </li>
+      <li>Open <b>Summary</b> right below to read <b>Mean</b>, <b>Median</b>, <b>Standard Deviation</b>, and <b>Variance</b> automatically!</li>
+    </ol>
+    <div class="d-mock">
+      <div class="d-top"><span>desmos | Graphing Calculator</span><span>Example: P(x &ge; 4) for n = 10, p = 0.2</span></div>
+      <div class="d-body">
+        <div class="d-left" style="background:#fff;padding:8px">
+          <div class="d-shot-card-box">
+            <div class="d-shot-fn">binomialdist(10, .2)</div>
+            <div class="d-shot-sublbl">trials, success probability</div>
+            <div class="d-sec-hdr">&#9662; Cumulative Probability</div>
+            <div class="d-region-lbl">Region</div>
+            <div class="d-region-tabs"><span>Inner</span><span>Outer</span><span>Left</span><span class="on">Right</span></div>
+            <div class="d-cdf-line"><i>P</i>(<i>x</i> &ge; <span class="d-cdf-box">4</span>) = <span class="d-cdf-val">0.121 &#9662;</span></div>
+            <div class="d-sec-hdr">&#9662; Summary</div>
+            <table class="d-sum-tbl"><tbody>
+              <tr><td>Mean</td><td>2</td></tr>
+              <tr><td>Median</td><td>2</td></tr>
+              <tr><td>Standard Deviation</td><td>1.265</td></tr>
+              <tr><td>Variance</td><td>1.6</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="d-right">
+          <svg width="240" height="125" viewBox="0 0 240 125">
+            <line x1="20" y1="105" x2="225" y2="105" stroke="#888" stroke-width="1.5"/>
+            <circle cx="30" cy="80" r="3.5" fill="none" stroke="#2d70b3" stroke-width="1.5"/>
+            <circle cx="48" cy="40" r="3.5" fill="none" stroke="#2d70b3" stroke-width="1.5"/>
+            <circle cx="66" cy="30" r="3.5" fill="none" stroke="#2d70b3" stroke-width="1.5"/>
+            <circle cx="84" cy="55" r="3.5" fill="none" stroke="#2d70b3" stroke-width="1.5"/>
+            <line x1="102" y1="83" x2="102" y2="105" stroke="#2d70b3" stroke-width="2"/><circle cx="102" cy="83" r="3.5" fill="#2d70b3"/>
+            <line x1="120" y1="98" x2="120" y2="105" stroke="#2d70b3" stroke-width="2"/><circle cx="120" cy="98" r="3.5" fill="#2d70b3"/>
+            <line x1="138" y1="103" x2="138" y2="105" stroke="#2d70b3" stroke-width="2"/><circle cx="138" cy="103" r="3.5" fill="#2d70b3"/>
+            <circle cx="156" cy="104.5" r="3" fill="#2d70b3"/>
+            <circle cx="174" cy="105" r="3" fill="#2d70b3"/>
+            <circle cx="192" cy="105" r="3" fill="#2d70b3"/>
+            <circle cx="210" cy="105" r="3" fill="#2d70b3"/>
+            <text x="102" y="74" font-size="10" fill="#2d70b3" font-weight="bold">x &ge; 4</text>
+            <text x="27" y="118" font-size="9" fill="#555">0</text>
+            <text x="63" y="118" font-size="9" fill="#555">2</text>
+            <text x="99" y="118" font-size="9" fill="#555">4</text>
+            <text x="135" y="118" font-size="9" fill="#555">6</text>
+            <text x="171" y="118" font-size="9" fill="#555">8</text>
+            <text x="205" y="118" font-size="9" fill="#555">10</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+q:[
+{q:"Which random variable is binomial?",o:["The number of games until Kent Culuko’s first 30-point game","The number of shots until Culuko’s first miss","The number of threes Culuko makes on 10 attempts, with a steady 40% chance each time and shots independent","The number of guards among 3 players chosen at random without replacement from a 12-player roster"],a:2,ex:"Only C meets all four BINS conditions. A and B count trials until an event (number not fixed), and D samples 3 of 12 without replacement, which fails the 10% condition."},
+{q:"Culuko takes 10 threes. The first 5 are from the wing, where he makes 50%, and the last 5 are from well behind the arc, where he makes 30%. One shot doesn’t affect the next. Which BINS condition is violated?",o:["Binary","Independent","Number","Same probability"],a:3,ex:"The shots are still independent, but the probability of success isn’t the same on every trial (50% for the first 5, 30% for the last 5)."},
+{q:"Suppose Culuko makes 80% of his free throws and takes 5 in a game. Find P(he makes exactly 4).",a:0.4096,tol:.002,ex:`Use <code class="k">binomialdist(5, 0.8)</code> with CDF Min = 4, Max = 4 (or <code class="k">nCr</code>):${dShot({badge:"Binomial Exact",rows:[{dot:"blue",expr:"binomialdist(5, 0.8)",cdf:[4,4],out:"0.4096"},{dot:"purple",expr:"nCr(5, 4) &middot; (0.8)<sup>4</sup> &middot; (0.2)<sup>1</sup>",out:"0.4096"}],plot:dPlotBinom(5,0.8,4,4)})}`},
+{q:"A defense holds Culuko to a 20% three-point rate. If he takes 10 threes, what is P(he makes at least 4)? (Use Desmos binomialdist; round to 4 decimals.)",a:0.1209,tol:.001,ex:`Enter the bounds directly in Desmos CDF—no subtraction needed:${dShot({badge:"binomialdist Summary",distCard:true,rows:[{dot:"blue",expr:"binomialdist(10, 0.2)",dist:{sub:"trials, success probability",region:"Right",lo:4,hi:10,prob:"0.121",summary:[["Mean","2"],["Median","2"],["Standard Deviation","1.265"],["Variance","1.6"]]}}],plot:dPlotBinom(10,0.2,4,10)})}`},
+{q:"Suppose Culuko makes 30% of his threes and takes 100 of them. Find the standard deviation of the number made (round to 2 decimals).",a:4.58,tol:.02,ex:`Mean is <i>np</i> = 30, and SD is &radic;(<i>np</i>(1&minus;<i>p</i>)):${dShot({badge:"Binomial SD",rows:[{dot:"blue",expr:"&radic;(100 &middot; 0.3 &middot; (1 &minus; 0.3))",out:"4.5825757"}]})}`},
+{q:"Suppose 400 players have worn a Mahwah High uniform. What is the largest sample size, from these choices, for which we can treat sampled players as independent when sampling without replacement?",o:["25","40","60","100"],a:1,ex:"10% of 400 is 40. Sample sizes up to 40 satisfy the 10% condition."},
+{q:"What is the shape of the distribution of free throws made out of n = 5 by Culuko with p = 0.8?",o:["Right-skewed","Roughly symmetric","Left-skewed","Uniform"],a:2,ex:"When p is much greater than 0.5 and n is small, the distribution is left-skewed."}]},
+
+{t:"2G · Continuous Random Variables & Normal Distributions",
+m:"Ford’s Mahwah Assembly plant opened in 1955 as the largest car factory in the U.S. (about the size of seven football fields) and closed in 1980. According to <a href='https://www.the-independent.com/climate-change/ford-new-jersey-pollution-lawsuit-b2243225.html' target='_blank' rel='noopener'>The Independent’s “Cancer road” report</a>, paint sludge from the plant was trucked to the Ringwood Mines, home territory of the Ramapough Lenape Turtle Clan. The EPA delisted the site in 1994 and had to relist it in 2007. About 600 residents sued in 2006 and settled for $10 million with no admission of liability. Between 2004 and 2019 Ford removed 53,528 more tons of sludge and soil, and New Jersey’s 2022 lawsuit seeks natural-resource damages and penalties. Ford declined to comment to The Independent, and told other outlets it takes its environmental responsibility seriously. Problem numbers below are hypothetical.",
+n:`<p>Density curves lie on or above the axis with total area 1. Probabilities are areas over intervals, so <b>P(X = a) = 0</b>. Empirical rule: <b>68%, 95%, 99.7%</b> within 1, 2, 3 SD. Standardized score: <b>z = (x &minus; &mu;)/&sigma;</b>. Always sketch and shade.</p>
+<div class="desmos-guide">
+  <div class="d-card">
+    <h4>Desmos How-To 1: Forward Normal Area — Finding Probability from Bounds</h4>
+    <ol class="d-steps">
+      <li>Type <code class="k">normaldist(mean, sd)</code> and open <b>Cumulative Probability</b> (click the magnifying glass zoom-fit icon on the left to center the bell curve).</li>
+      <li>Pick the <b>REGION</b> tab that matches your inequality:
+        <ul>
+          <li><b>Right</b> gives <code class="k">P(x &ge; a)</code> (one bound).</li>
+          <li><b>Left</b> gives <code class="k">P(x &le; b)</code> (one bound).</li>
+          <li><b>Inner</b> gives <code class="k">P(a &le; x &le; b)</code> (area between two bounds).</li>
+        </ul>
+      </li>
+      <li>Open <b>Summary</b> right below to view <b>Mean</b>, <b>Median</b>, <b>Standard Deviation</b>, and <b>Variance</b>.</li>
+    </ol>
+    <div class="d-mock">
+      <div class="d-top"><span>desmos | Graphing Calculator</span><span>Example: P(x &ge; 600) for &mu; = 500, &sigma; = 50</span></div>
+      <div class="d-body">
+        <div class="d-left" style="background:#fff;padding:8px">
+          <div class="d-shot-card-box">
+            <div class="d-shot-fn">normaldist(500, 50)</div>
+            <div class="d-shot-sublbl">mean, standard deviation</div>
+            <div class="d-sec-hdr">&#9662; Cumulative Probability</div>
+            <div class="d-region-lbl">Region</div>
+            <div class="d-region-tabs"><span>Inner</span><span>Outer</span><span>Left</span><span class="on">Right</span></div>
+            <div class="d-cdf-line"><i>P</i>(<i>x</i> &ge; <span class="d-cdf-box">600</span>) = <span class="d-cdf-val">0.0228 &#9662;</span></div>
+            <div class="d-sec-hdr">&#9662; Summary</div>
+            <table class="d-sum-tbl"><tbody>
+              <tr><td>Mean</td><td>500</td></tr>
+              <tr><td>Median</td><td>500</td></tr>
+              <tr><td>Standard Deviation</td><td>50</td></tr>
+              <tr><td>Variance</td><td>2500</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="d-right">
+          <svg width="240" height="120" viewBox="0 0 240 120">
+            <line x1="15" y1="98" x2="225" y2="98" stroke="#888" stroke-width="1.5"/>
+            <path d="M 185 88 Q 200 97 222 98 L 185 98 Z" fill="rgba(45,112,179,0.45)"/>
+            <path d="M 18 98 Q 55 97 75 65 Q 100 18 120 18 Q 140 18 165 65 Q 185 97 222 98" fill="none" stroke="#2d70b3" stroke-width="2"/>
+            <line x1="185" y1="86" x2="185" y2="98" stroke="#2d70b3" stroke-width="1.5"/>
+            <text x="112" y="112" font-size="9.5" fill="#444">500</text>
+            <text x="177" y="112" font-size="9.5" fill="#2d70b3" font-weight="bold">600</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-card">
+    <h4>Desmos How-To 2: Backward Normal (inversecdf) — Finding Value x from Percentile/Area</h4>
+    <ol class="d-steps">
+      <li>Type <code class="k">normaldist(mean, sd).inversecdf(left_area)</code> directly on one line!</li>
+      <li>Remember: <code class="k">inversecdf</code> always takes the <b>area to the LEFT</b> (if given top 10%, use <code class="k">0.90</code>).</li>
+      <li><b>Solving for &mu; or &sigma;:</b> First find <code class="k">z = normaldist(0, 1).inversecdf(left_area)</code>, then solve <code class="k">z = (x - &mu;)/&sigma;</code> (or plot <code class="k">y = normaldist(x, sd).cdf(val)</code> and <code class="k">y = area</code> and click the intersection).</li>
+    </ol>
+    <div class="d-mock">
+      <div class="d-top"><span>desmos | Graphing Calculator</span><span>Example: Fastest 10% (&mu; = 24, &sigma; = 3.5)</span></div>
+      <div class="d-body">
+        <div class="d-left">
+          <div class="d-row"><span class="d-num">1</span><div class="d-expr">
+            <div class="d-math">normaldist(24, 3.5).inversecdf(0.10)</div>
+            <div style="margin-top:4px"><span class="d-ans">= 19.514569</span></div>
+          </div></div>
+          <div class="d-row"><span class="d-num">2</span><div class="d-expr">
+            <div class="d-math"><i>z</i> = normaldist(0, 1).inversecdf(0.25)</div>
+            <div style="margin-top:4px"><span class="d-ans">= &minus;0.6744898</span></div>
+          </div></div>
+        </div>
+        <div class="d-right">
+          <svg width="240" height="120" viewBox="0 0 240 120">
+            <line x1="15" y1="98" x2="225" y2="98" stroke="#888" stroke-width="1.5"/>
+            <path d="M 18 98 Q 55 97 73 70 L 73 98 Z" fill="rgba(176,56,43,0.35)"/>
+            <path d="M 18 98 Q 55 97 75 65 Q 100 18 120 18 Q 140 18 165 65 Q 185 97 222 98" fill="none" stroke="#2d70b3" stroke-width="2"/>
+            <line x1="73" y1="68" x2="73" y2="98" stroke="#b0382b" stroke-width="1.5"/>
+            <text x="36" y="92" font-size="9" fill="#b0382b" font-weight="bold">0.10</text>
+            <text x="61" y="112" font-size="9.5" fill="#b0382b" font-weight="bold">19.51</text>
+            <text x="114" y="112" font-size="9.5" fill="#444">24</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+q:[
+{q:"A Ford truck trip from the Mahwah plant to the Ringwood Mines takes anywhere from 20 to 50 minutes, all times equally likely (hypothetical). What is P(X = 35)?",o:["1/3","2/3","0","0.5"],a:2,ex:"For a continuous random variable, the area above a single point has no width, so the probability is 0."},
+{q:"Suppose daily car output at Ford’s Mahwah plant was approximately normal with μ = 500 and σ = 50 (hypothetical). Use the empirical rule to estimate P(X > 600).",a:0.025,tol:.002,ex:`600 is 2 SD above &mu; = 500. By the 68–95–99.7 rule, 95% is within 2 SD, leaving 5% total in both tails &rarr; <b>0.025</b> in the upper tail (exact Desmos <code class="k">Right</code> cumulative area is 0.0228):${dShot({badge:"normaldist Summary",distCard:true,rows:[{dot:"blue",expr:"normaldist(500, 50)",dist:{sub:"mean, standard deviation",region:"Right",lo:600,hi:"&infin;",prob:"0.0228",summary:[["Mean","500"],["Median","500"],["Standard Deviation","50"],["Variance","2500"]]}}],plot:dPlotNormal(500,50,600,"right","P(x ≥ 600) = 0.0228")})}`},
+{q:"Suppose tons of paint sludge per truckload from the plant were approximately normal with μ = 18 and σ = 4 (hypothetical). What is the z-score of a 26-ton load?",a:2,tol:.01,ex:`Standardize using <i>z</i> = (<i>x</i> &minus; &mu;)/&sigma;:${dShot({badge:"z-Score",rows:[{dot:"blue",expr:"(26 &minus; 18) / 4",out:"2"}]})}`},
+{q:"Suppose a car’s time in the Mahwah paint shop was approximately normal with μ = 24 min and σ = 3.5 min (hypothetical). What time marks the fastest 10%? (Use Desmos inversecdf; round to 2 decimals.)",a:19.51,tol:.05,ex:`Fastest 10% means left-tail area = 0.10:${dShot({badge:"Inverse Normal",rows:[{dot:"blue",expr:"normaldist(24, 3.5).inversecdf(0.10)",out:"19.514569"}],plot:dPlotNormal(24,3.5,19.51,"left","Area = 0.10")})}`},
+{q:"Suppose cycle times on the Mahwah assembly line were approximately normal with σ = 1.03 min and a first quartile of 6.78 min (hypothetical). Find the mean.",a:7.47,tol:.02,ex:`First find the Q1 <i>z</i>-score (left area 0.25), then solve for &mu;:${dShot({badge:"Solving for Mean",rows:[{dot:"blue",expr:"<i>z</i> = normaldist(0, 1).inversecdf(0.25)",out:"&minus;0.6744898"},{dot:"red",expr:"6.78 &minus; <i>z</i> &middot; 1.03",out:"7.4747245"}],plot:dPlotNormal(7.47,1.03,6.78,"left","Q1 = 6.78 (Area 0.25)")})}`},
+{q:"In 77 lead readings from Ringwood soil samples (hypothetical), 81.8% fall within 1 SD of the mean and 100% within 3 SD. Is the population distribution approximately normal?",o:["Yes, because it is roughly symmetric","No. 81.8% is far from the 68% the empirical rule predicts","Yes, because 100% is close to 99.7%","Can’t tell without knowing the mean"],a:1,ex:"The 1-SD percentage is far from 68%, which is evidence against normality."}]},
+
+{t:"2H · Estimators & Sampling Distributions",
+m:"Sampling is how the Ringwood Mines cleanup is measured: nobody can test every cubic foot of soil, so investigators test samples. According to the state’s complaint, Ford removed an additional 53,528 tons of paint sludge and contaminated soil there between 2004 and 2019. The numbers below are hypothetical practice data.",
+n:`<p>A <b>statistic</b> describes a sample; a <b>parameter</b> describes a population. A point estimator (<i>x&#772;</i>, <i>p&#770;</i>, <i>s</i>) estimates a parameter (&mu;, <i>p</i>, &sigma;). The <b>sampling distribution</b> is the distribution of a statistic over all possible samples of the same size. <b>Unbiased:</b> the mean of the sampling distribution equals the parameter. Larger <i>n</i> means less variability (more precise), while the center doesn’t change. Don’t say “the distribution”; specify population, sample, or sampling distribution.</p>
+<div class="desmos-guide">
+  <div class="d-card">
+    <h4>Desmos How-To: Comparing Sampling Variability Across Sample Sizes</h4>
+    <ol class="d-steps">
+      <li>For a sample proportion <i>p&#770;</i>, the sampling distribution is centered at <i>p</i> with standard deviation <code class="k">&sigma;_p&#770; = sqrt(p*(1 - p)/n)</code> (when the 10% condition holds).</li>
+      <li>In Desmos, plot <code class="k">normaldist(p, sqrt(p*(1-p)/40))</code> and <code class="k">normaldist(p, sqrt(p*(1-p)/120))</code> together to see visually how increasing <i>n</i> narrows the curve while keeping the exact same center!</li>
+    </ol>
+    <div class="d-mock">
+      <div class="d-top"><span>desmos | Graphing Calculator</span><span>Visualizing Sample Size Effect (n = 40 vs. n = 120)</span></div>
+      <div class="d-body">
+        <div class="d-left">
+          <div class="d-row"><span class="d-num">1</span><div class="d-expr"><div class="d-math">normaldist(0.62, &radic;(0.62&middot;0.38/40))</div></div></div>
+          <div class="d-row"><span class="d-num">2</span><div class="d-expr"><div class="d-math">normaldist(0.62, &radic;(0.62&middot;0.38/120))</div></div></div>
+        </div>
+        <div class="d-right">
+          <svg width="240" height="120" viewBox="0 0 240 120">
+            <line x1="15" y1="100" x2="225" y2="100" stroke="#888" stroke-width="1.5"/>
+            <!-- Wide curve n=40 -->
+            <path d="M 25 100 Q 65 98 85 72 Q 105 45 120 45 Q 135 45 155 72 Q 175 98 215 100" fill="none" stroke="#2d70b3" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- Narrow tall curve n=120 -->
+            <path d="M 65 100 Q 92 98 103 55 Q 112 15 120 15 Q 128 15 137 55 Q 148 98 175 100" fill="none" stroke="#b0382b" stroke-width="2"/>
+            <line x1="120" y1="12" x2="120" y2="100" stroke="#555" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="148" y="30" font-size="9.5" fill="#b0382b" font-weight="bold">n = 120 (less spread)</text>
+            <text x="155" y="65" font-size="9.5" fill="#2d70b3">n = 40 (wider)</text>
+            <text x="110" y="113" font-size="9.5" fill="#333">center = p</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+q:[
+{q:"Investigators test a random sample of 150 soil spots near the Ringwood Mines, and 93 contain paint sludge (0.62, hypothetical). What is 0.62?",o:["The parameter p","A statistic p̂ that estimates p","The population mean μ","A sampling distribution"],a:1,ex:"0.62 is computed from a sample, so it is a statistic (point estimate) of the population proportion p."},
+{q:"What is the sampling distribution of a statistic?",o:["The distribution of the data in one sample","The distribution of values in the population","The distribution of the parameter","The distribution of values taken by the statistic in all possible samples of the same size from the same population"],a:3,ex:"It describes how the statistic varies from sample to sample."},
+{q:"Suppose Ringwood test spots are numbered 1 to N. The sample maximum is a biased estimator of N, while twice the sample median looks unbiased. Why is the sample maximum biased?",o:["It consistently underestimates N","It consistently overestimates N","It has high variability","It depends on the sample size"],a:0,ex:"The sample maximum can’t exceed N and is usually below it, so its sampling distribution is centered below N."},
+{q:"Investigators estimate the proportion of soil samples near a site that contain paint sludge. What happens to the sampling distribution of p̂ if the sample size goes from 40 to 120?",o:["The center increases and the variability stays the same","The center decreases","The center stays about the same and the variability decreases","Nothing changes"],a:2,ex:"Larger samples give less variability, so the estimate is more precise. The center (p) stays the same because p̂ is unbiased."},
+{q:"A cleanup report claims treated Ringwood soil averages 400 ppm lead. An SRS of 40 samples has x̄ = 428 ppm. In 100 simulated samples with μ = 400 and σ = 75 (hypothetical), only 1 had x̄ ≥ 428. What is the conclusion?",o:["Convincing evidence that μ > 400, since 0.01 < 0.05 makes this result unlikely by chance alone","No convincing evidence, since 428 is close to 400","Convincing evidence that μ = 400","The simulation proves μ = 428"],a:0,ex:"A result this extreme is surprising if μ = 400, so we have convincing evidence the mean lead level is greater than 400 ppm."},
+{q:"Lead estimates from many samples cluster tightly, but all sit well above the true level. How do we describe the estimator?",o:["Low bias, low variability","Low bias, high variability","High bias, high variability","High bias, low variability"],a:3,ex:"Tight clustering means low variability. Consistently missing in one direction means high bias."}]},
+
+{t:"Bonus · Mahwah Lore Round",
+m:"Les Paul, inventor of the solid-body electric guitar and multitrack recording, moved to Mahwah in 1952 and turned his home into a working lab and studio. In August 2026 that Deerhaven Road house, sold in July for a reported $990,000, was demolished, and his family and fans were upset. The Mahwah Museum keeps a Les Paul exhibit with guitars he built. The Ford plant is why Mahwah’s teams are the Thunderbirds, and Bruce Springsteen name-checks the plant’s closing in “Johnny 99.” Part of the old plant site has housed Jaguar Land Rover’s U.S. headquarters, and the NYSE’s main data center is in town. Even the name is a clue: Mahwah comes from the Lenape word <i>mawewi</i>, “meeting place.” These questions use real numbers from the stories above.",
+n:`<p>Mean = total &divide; number of values. Percent change = (new &minus; old) &divide; old &times; 100. (You can type arithmetic directly into any Desmos expression line, or use <code class="k">mean(...)</code> on a list.)</p>`,
+q:[
+{q:"Ford removed 53,528 tons of paint sludge and soil from the Ringwood Mines between 2004 and 2019 (16 years, counting both ends). What was the mean number of tons removed per year? (Round to 1 decimal.)",a:3345.5,tol:1,ex:`Average per year (actual yearly totals varied):${dShot({badge:"Expression View",rows:[{dot:"blue",expr:"53528 / 16",out:"3345.5"}]})}`},
+{q:"Les Paul’s 6,300-square-foot Mahwah house sold for a reported $990,000. What was the price per square foot? (Round to the nearest dollar.)",a:157,tol:1,ex:`Price divided by square footage:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:"990000 / 6300",out:"157.14286"}]})}`},
+{q:"A Ringwood resident was originally awarded $25,000 in the Ford settlement but ended up with about $18,000. By what percent did her payout drop?",a:28,tol:1,ex:`Percent drop = (old &minus; new) / old &times; 100:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:"(25000 &minus; 18000) / 25000 &middot; 100",out:"28"}]})}`}]}
+];
+
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[R(0,a.length-1)];
+const F=(x,d=2)=>(+(+x).toFixed(d)).toString();
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mcq=(q,c,w,ex)=>{const o=sh([c,...w]);return{q,o,a:o.indexOf(c),ex}};
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const binomCDF=(n,p,lo,hi)=>{let s=0;for(let k=lo;k<=hi;k++)s+=C(n,k)*(p**k)*((1-p)**(n-k));return s};
+const dist=()=>{const u=[1,1,1,1];let l=16;while(l--)u[R(0,3)]++;return u.map(x=>x*0.05)};
+const fl=a=>a.map(x=>F(x)).join(', ');
+
+const G=[
+()=>{const st=P(['hits','walks','RBIs']),p0=P([.2,.25,.3,.35,.4]),p1=P([.3,.35,.4]),p3=P([.05,.1,.15]),a=1-p0-p1-p3;return{q:`Suppose X = number of ${st} Kyle Teel gets in a game, with P(0)=${F(p0)}, P(1)=${F(p1)}, P(3)=${F(p3)} (made-up practice numbers). Find P(X = 2).`,a:+a.toFixed(2),tol:.005,ex:`Probabilities must sum to 1:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:`1 &minus; (${F(p0)} + ${F(p1)} + ${F(p3)})`,out:F(a)}]})}`}},
+()=>{const v=dist(),big=v.slice();big[R(0,3)]+=.1;const neg=v.slice(),i=R(0,3),j=(i+1+R(0,2))%4;neg[i]=-.1;neg[j]=v[j]+v[i]+.1;const low=v.slice();low[v.indexOf(Math.max(...v))]-=.1;return mcq('X = number of walks Kyle Teel draws in a game (0, 1, 2, or 3). Which could be its distribution?',fl(v),[fl(big),fl(neg),fl(low)],`Only ${fl(v)} has every value between 0 and 1 and a sum of 1. One option sums to 1.1, one sums to 0.9, and one has a negative probability even though it sums to 1.`)},
+()=>{const mu=F(R(8,19)/10,1),st=P(['hits','walks','RBIs','total bases']);return mcq(`Suppose Kyle Teel’s expected number of ${st} per game is μ = ${mu}. Which interpretation is correct?`,`Over many, many games, his average will be about ${mu} ${st} per game.`,[`He gets exactly ${mu} ${st} every game.`,`He will get ${mu} ${st} in his next game.`,`He gets ${mu} ${st} in about half of his games.`],'The mean is a long-run average. It doesn’t have to be a possible value, and you should not round it.')},
+()=>{let a,b,c;do{a=R(1,6);b=R(1,6);c=10-a-b}while(c<1||c>6);const p=[a,b,c].map(x=>x/10),v=[1,2,3],mu=v.reduce((s,x,i)=>s+x*p[i],0),va=v.reduce((s,x,i)=>s+p[i]*(x-mu)**2,0);return{q:`In games where Kyle Teel drives in at least one run, X = his RBIs takes values 1, 2, 3 with probabilities ${p.map(x=>F(x,1)).join(', ')} (made up). Find the standard deviation of X (round to 2 decimals).`,a:+Math.sqrt(va).toFixed(3),tol:.015,ex:`Enter outcomes in <b>x<sub>1</sub></b> and probabilities in <b>y<sub>1</sub></b>, then type the formulas for mean (<i>m</i>) and standard deviation (<i>s</i>):${dShot({badge:"Table + Mean &amp; SD",rows:[{dot:"blue",table:{rows:[[1,F(p[0],1)],[2,F(p[1],1)],[3,F(p[2],1)]]}},{dot:"red",expr:"<i>m</i> = total(<i>x</i><sub>1</sub> &middot; <i>y</i><sub>1</sub>)",out:F(mu,4)},{dot:"green",expr:"<i>s</i> = &radic;(total((<i>x</i><sub>1</sub> &minus; <i>m</i>)<sup>2</sup> &middot; <i>y</i><sub>1</sub>))",out:F(Math.sqrt(va),4)}],plot:dPlotDiscrete([1,2,3],p,mu,Math.sqrt(va))})}`}},
+()=>{let v,c,cs,med;do{v=dist();c=0;cs=[];med=-1;v.forEach((x,i)=>{c+=x;cs.push(F(c));if(med<0&&c>=.5-1e-9)med=i})}while(cs.includes('0.5'));return{q:`Using the hits distribution P(0)=${F(v[0])}, P(1)=${F(v[1])}, P(2)=${F(v[2])}, P(3)=${F(v[3])}, what is Kyle Teel’s median number of hits?`,o:['0','1','2','3'],a:med,ex:`Cumulative probabilities: ${cs.join(', ')}. ${med} is the smallest value whose cumulative probability reaches 0.5 or more.`}},
+()=>{const n=P([8,10,12,15]),p=P([30,40,45,60]);return mcq('Which random variable is binomial?',`The number of threes Culuko makes on ${n} attempts, with a steady ${p}% chance each time and shots independent`,[`The number of games until Kent Culuko’s first ${P([25,30,35])}-point game`,'The number of shots until Culuko’s first miss',`The number of guards among 3 players chosen at random without replacement from a ${P([10,12,14])}-player roster`],'Only the first option meets all four BINS conditions. Two options count trials until an event (number not fixed), and the last samples a large share of a small roster without replacement, which fails the 10% condition.')},
+()=>{const o=['Binary','Independent','Number','Same probability'],s=R(0,2);let q,a,ex;if(s===0){const p1=P([50,60,70]),p2=P([20,30,40]);q=`Culuko takes 10 threes. The first 5 are from the wing, where he makes ${p1}%, and the last 5 are from well behind the arc, where he makes ${p2}%. One shot doesn’t affect the next. Which BINS condition is violated?`;a=3;ex=`The shots are still independent, but the probability of success isn’t the same on every trial (${p1}% then ${p2}%).`}else if(s===1){const k=P([2,3,4]);q=`Let X = the number of shots Culuko takes until he makes his ${['','','2nd','3rd','4th'][k]} three-pointer, with a steady ${P([35,40,45])}% chance on every independent shot. Which BINS condition is violated?`;a=2;ex='The number of trials isn’t fixed in advance. We’re counting trials until a success, not successes in a fixed number of trials.'}else{q='X = the number of points Culuko scores on one trip down the court (0, 1, 2, or 3). Which BINS condition is violated?';a=0;ex='Each trial has more than two possible outcomes, so the outcomes can’t be classified as just success or failure.'}return{q,o,a,ex}},
+()=>{const n=R(4,8),k=R(1,n-1),p=P([.5,.6,.7,.75,.8,.9]),a=C(n,k)*p**k*(1-p)**(n-k);return{q:`Suppose Culuko makes ${Math.round(p*100)}% of his free throws and takes ${n} in a game (independent attempts). Find P(he makes exactly ${k}).`,a:+a.toFixed(4),tol:.002,ex:`Use <code class="k">binomialdist(${n}, ${p})</code> with CDF Min = ${k}, Max = ${k}:${dShot({badge:"Binomial Exact",rows:[{dot:"blue",expr:`binomialdist(${n}, ${p})`,cdf:[k,k],out:F(a,6)},{dot:"purple",expr:`nCr(${n}, ${k}) &middot; (${p})<sup>${k}</sup> &middot; (${F(1-p)})<sup>${n-k}</sup>`,out:F(a,6)}],plot:dPlotBinom(n,p,k,k)})}`}},
+()=>{const n=R(8,14),p=P([.2,.25,.3,.4]),k=R(3,6);
+  const T=[
+    ['at least', k, n, 'Right'],
+    ['more than', k+1, n, 'Right'],
+    ['at most', 0, k, 'Left'],
+    ['fewer than', 0, k-1, 'Left']
+  ];
+  const [w, lo, hi, reg] = P(T);
+  const ans = binomCDF(n, p, lo, hi);
+  const muB = F(n*p, 2), sdB = F(Math.sqrt(n*p*(1-p)), 3), varB = F(n*p*(1-p), 2);
+  return {
+    q: `A defense holds Culuko to a ${Math.round(p*100)}% three-point rate. If he takes ${n} threes, what is P(he makes ${w} ${k})? (Use Desmos binomialdist; round to 4 decimals.)`,
+    a: +ans.toFixed(4),
+    tol: .0015,
+    ex: `Select <b>${reg}</b> under Cumulative Probability in Desmos:${dShot({badge:"binomialdist Summary",distCard:true,rows:[{dot:"blue",expr:`binomialdist(${n}, ${p})`,dist:{sub:"trials, success probability",region:reg,lo:lo,hi:hi,prob:F(ans,3),summary:[["Mean",muB],["Median",String(Math.round(n*p))],["Standard Deviation",sdB],["Variance",varB]]}}],plot:dPlotBinom(n,p,lo,hi)})}`
+  };
+},
+()=>{const n=P([50,80,100,120,150,200]),p=P([.2,.25,.3,.4,.6,.75]),s=Math.sqrt(n*p*(1-p));return{q:`Suppose Culuko makes ${Math.round(p*100)}% of his threes and takes ${n} of them. Find the standard deviation of the number made (round to 2 decimals).`,a:+s.toFixed(2),tol:.02,ex:`Mean is <i>np</i> = ${F(n*p)}, and SD is &radic;(<i>np</i>(1&minus;<i>p</i>)):${dShot({badge:"Binomial SD",rows:[{dot:"blue",expr:`&radic;(${n} &middot; ${p} &middot; (1 &minus; ${p}))`,out:F(s,4)}]})}`}},
+()=>{const N=P([200,400,600,800,1000]),o=sh([N/20,N/10,3*N/20,N/4].map(String));return{q:`Suppose ${N} players have worn a Mahwah High uniform. What is the largest sample size, from these choices, for which we can treat sampled players as independent when sampling without replacement?`,o,a:o.indexOf(String(N/10)),ex:`10% of ${N} is ${N/10}. Sample sizes up to ${N/10} satisfy the 10% condition.`}},
+()=>{const p=P([.15,.2,.25,.5,.55,.75,.8,.85]),a=p<.35?0:p<.65?1:2;return{q:`What is the shape of the distribution of free throws made out of n = 5 by Culuko with p = ${p}?`,o:['Right-skewed','Roughly symmetric','Left-skewed','Uniform'],a,ex:['When p is much less than 0.5 and n is small, the distribution is right-skewed.','When p is close to 0.5, the distribution is roughly symmetric.','When p is much greater than 0.5 and n is small, the distribution is left-skewed.'][a]}},
+()=>{const a=P([20,25,30]),b=a+P([20,30,40]);let c;do{c=a+5*R(1,(b-a)/5-1)}while(2*c===a+b);const t=`A Ford truck trip from the Mahwah plant to the Ringwood Mines takes anywhere from ${a} to ${b} minutes, all times equally likely (hypothetical).`;if(R(0,1))return mcq(`${t} What is P(X = ${c})?`,'0',[`1/${b-a}`,F((c-a)/(b-a),3),F((b-c)/(b-a),3)],'For a continuous random variable, the area above a single point has no width, so the probability is 0.');return{q:`${t} What is P(X < ${c})? (Give a decimal.)`,a:+((c-a)/(b-a)).toFixed(3),tol:.005,ex:`Density curve height is 1/${b-a}. Base &times; height:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:`(${c} &minus; ${a}) / ${b-a}`,out:F((c-a)/(b-a),4)}]})}`}},
+()=>{const mu=P([400,500,600,800]),s=P([30,40,50,60]),t=R(0,2),h=`Suppose daily car output at Ford’s Mahwah plant was approximately normal with μ = ${mu} and σ = ${s} (hypothetical). Use the empirical rule to estimate`;const sumN=[["Mean",String(mu)],["Median",String(mu)],["Standard Deviation",String(s)],["Variance",String(s*s)]];if(t===0)return{q:`${h} P(X > ${mu+2*s}).`,a:.025,tol:.003,ex:`${mu+2*s} is 2 SD above the mean. 95% lie within 2 SD, leaving 5%, so 2.5% (0.025) in the upper tail (exact Desmos <b>Right</b> area: 0.0228):${dShot({badge:"normaldist Summary",distCard:true,rows:[{dot:"blue",expr:`normaldist(${mu}, ${s})`,dist:{sub:"mean, standard deviation",region:"Right",lo:mu+2*s,hi:"&infin;",prob:"0.0228",summary:sumN}}],plot:dPlotNormal(mu,s,mu+2*s,"right","Area = 0.0228")})}`};if(t===1)return{q:`${h} P(X < ${mu-s}).`,a:.16,tol:.01,ex:`${mu-s} is 1 SD below the mean. 68% lie within 1 SD, leaving 32%, so 16% (0.16) in the lower tail (exact Desmos <b>Left</b> area: 0.1587):${dShot({badge:"normaldist Summary",distCard:true,rows:[{dot:"blue",expr:`normaldist(${mu}, ${s})`,dist:{sub:"mean, standard deviation",region:"Left",lo:"-&infin;",hi:mu-s,prob:"0.1587",summary:sumN}}],plot:dPlotNormal(mu,s,mu-s,"left","Area = 0.1587")})}`};return{q:`${h} P(${mu-s} < X < ${mu+2*s}).`,a:.815,tol:.01,ex:`0.68 from −1 to +1 SD, plus 0.135 from +1 to +2 SD = 0.815 (exact Desmos <b>Inner</b> area: 0.8186):${dShot({badge:"normaldist Summary",distCard:true,rows:[{dot:"blue",expr:`normaldist(${mu}, ${s})`,dist:{sub:"mean, standard deviation",region:"Inner",lo:mu-s,hi:mu+2*s,prob:"0.8186",summary:sumN}}],plot:dPlotNormal(mu,s,mu+2*s,"left","Inner Area = 0.8186")})}`}},
+()=>{const mu=P([16,18,20,22]),s=P([2,3,4,5]),z=P([-2.5,-1.5,-1,1,1.5,2,2.5,3]),x=mu+z*s;return{q:`Suppose tons of paint sludge per truckload from the plant were approximately normal with μ = ${mu} and σ = ${s} (hypothetical). What is the z-score of a ${F(x,1)}-ton load?`,a:z,tol:.01,ex:`Standardize using <i>z</i> = (<i>x</i> &minus; &mu;)/&sigma;:${dShot({badge:"z-Score",rows:[{dot:"blue",expr:`(${F(x,1)} &minus; ${mu}) / ${s}`,out:String(z)}]})}`}},
+()=>{const mu=P([20,24,30,40]),s=P([3,3.5,4,5]),[pc,z]=P([[.05,-1.6449],[.1,-1.2816],[.25,-.6745],[.75,.6745],[.9,1.2816],[.95,1.6449]]),x=mu+z*s;return{q:`Suppose a car’s time in the Mahwah paint shop was approximately normal with μ = ${mu} min and σ = ${s} min (hypothetical). What time marks the ${Math.round(pc*100)}th percentile? (Use Desmos inversecdf; round to 2 decimals.)`,a:+x.toFixed(2),tol:.05,ex:`Left-tail area is ${pc}:${dShot({badge:"Inverse Normal",rows:[{dot:"blue",expr:`normaldist(${mu}, ${s}).inversecdf(${pc})`,out:F(x,4)}],plot:dPlotNormal(mu,s,x,"left",`Area = ${pc}`)})}`}},
+()=>{const s=P([.8,1.03,1.2,1.5,2]),x=P([5.5,6,6.5,6.78,7.2,8.1,9]),f=R(0,1),mu=f?x+.6745*s:x-.6745*s;return{q:`Suppose cycle times on the Mahwah assembly line were approximately normal with σ = ${s} min and a ${f?'first':'third'} quartile of ${x} min (hypothetical). Find the mean.`,a:+mu.toFixed(2),tol:.03,ex:`First find the quartile <i>z</i>-score, then solve for &mu;:${dShot({badge:"Solving for Mean",rows:[{dot:"blue",expr:`<i>z</i> = normaldist(0, 1).inversecdf(${f?'0.25':'0.75'})`,out:f?'&minus;0.6744898':'0.6744898'},{dot:"red",expr:`${x} &minus; <i>z</i> &middot; ${s}`,out:F(mu,4)}],plot:dPlotNormal(mu,s,x,"left",`${f?'Q1':'Q3'} = ${x}`)})}`}},
+()=>{const n=P([60,77,90,120]),nr=R(0,1),p1=nr?P([66,67,69,70]):P([78,80,82,85]),p2=nr?P([94,95,96]):P([97,98]),p3=nr?99:100;return mcq(`In ${n} lead readings from Ringwood soil samples (hypothetical), ${p1}% fall within 1 SD of the mean, ${p2}% within 2 SD, and ${p3}% within 3 SD. What does the empirical rule suggest about normality?`,nr?'The percentages are close to 68%, 95%, and 99.7%, so a normal model is reasonable':'The percentages are far from 68%, 95%, and 99.7%, which is evidence against normality',[nr?'The percentages are far from 68%, 95%, and 99.7%, which is evidence against normality':'The percentages are close to 68%, 95%, and 99.7%, so a normal model is reasonable','The distribution must be normal because it has more than 30 values','We can’t tell without knowing the mean'],nr?'These percentages are close to 68–95–99.7, which supports (but doesn’t prove) normality.':'The 1-SD percentage is far from 68%, which is evidence against normality.')},
+()=>{const n=P([50,100,150,200]),pc=P([.4,.5,.6,.7,.8]),c=Math.round(n*pc),sm=R(0,1),t=sm?`Investigators test a random sample of ${n} soil spots near the Ringwood Mines`:`Investigators test every one of the ${n} soil spots in a small marked area near the Ringwood Mines`,cs=['A statistic p̂ that estimates p','The parameter p'],r=sm?0:1;return mcq(`${t}, and ${c} contain paint sludge (${F(pc)}, hypothetical). What is ${F(pc)}?`,cs[r],[cs[1-r],'The population mean μ','A sampling distribution'],sm?'It’s computed from a sample, so it is a statistic (point estimate) of the population proportion p.':'It describes the entire population of spots, so it is a parameter.')},
+()=>{const st=P(['p̂','x̄','the sample median','the sample maximum']);return mcq(`What is the sampling distribution of ${st}?`,`The distribution of values taken by ${st} in all possible samples of the same size from the same population`,['The distribution of the data in one sample','The distribution of values in the population','The distribution of the parameter'],'It describes how the statistic varies from sample to sample.')},
+()=>{const s=R(0,2);if(s===0)return mcq(`Suppose Ringwood test spots are numbered 1 to N and investigators take samples of ${R(5,10)} spots. The sample maximum is a biased estimator of N, while twice the sample median looks unbiased. Why is the sample maximum biased?`,'It consistently underestimates N',['It consistently overestimates N','It has high variability','It depends on the sample size'],'The sample maximum can’t exceed N and is usually below it, so its sampling distribution is centered below N.');if(s===1)return mcq('The mean of the sampling distribution of a statistic equals the value of the parameter it estimates. What is this statistic called?','An unbiased estimator',['A biased estimator','A parameter','A sampling variability'],'An estimator is unbiased when the mean of its sampling distribution equals the parameter.');return mcq('Simulated sample means from many samples are centered well above the true population mean. What is the best description?','The estimator is biased and consistently overestimates the parameter',['The estimator is unbiased','The estimator has no variability','The sample size must have been too large'],'If the center of the sampling distribution is not at the parameter, the estimator is biased.')},
+()=>{const n1=P([20,30,40,50]),n2=n1*P([2,3,4]),up=R(0,1),[a,b]=up?[n1,n2]:[n2,n1];return mcq(`Investigators estimate the proportion of soil samples near a site that contain paint sludge. What happens to the sampling distribution of p̂ if the sample size goes from ${a} to ${b}?`,up?'The center stays about the same and the variability decreases':'The center stays about the same and the variability increases',['The center increases and the variability stays the same','The center decreases','Nothing changes'],up?'Larger samples give less variability, so the estimate is more precise. The center (p) stays the same because p̂ is unbiased.':'Smaller samples give more variability, so the estimate is less precise. The center stays the same because p̂ is unbiased.')},
+()=>{const m0=P([300,350,400,450,500]),xb=m0+Math.round(m0*P([.05,.06,.07,.08])),sd=P([60,75,80,90]),c=P([1,2,3,4,8,12,20,35]),A=`Convincing evidence that μ > ${m0}: ${c/100} is less than 0.05, so a result this extreme would be unlikely by chance alone`,B=`No convincing evidence that μ > ${m0}: ${c/100} isn’t small, so a result this extreme happens fairly often by chance alone`,cv=c<5;return mcq(`A cleanup report claims treated Ringwood soil averages ${m0} ppm lead. An SRS of 40 samples has x̄ = ${xb} ppm. In 100 simulated samples with μ = ${m0} and σ = ${sd} (hypothetical), ${c} had x̄ ≥ ${xb}. What is the conclusion?`,cv?A:B,[cv?B:A,`Convincing evidence that μ = ${m0}`,`The simulation proves μ = ${xb}`],cv?'A result this extreme is surprising if the claim is true, so we have convincing evidence the mean is higher.':'A result this extreme isn’t surprising if the claim is true, so we lack convincing evidence.')},
+()=>{const o=['Low bias, low variability','Low bias, high variability','High bias, high variability','High bias, low variability'],d=['cluster tightly around the true level.','are scattered widely, but they center on the true level.','are scattered widely and most sit above the true level.','cluster tightly, but all sit well above the true level.'],e=['Tight clustering means low variability, and centering on the truth means low bias.','Wide scatter means high variability, but being centered on the truth means low bias.','Wide scatter means high variability, and missing consistently in one direction means high bias.','Tight clustering means low variability, but consistently missing in one direction means high bias.'],i=R(0,3);return{q:`Lead estimates from many samples ${d[i]} How do we describe the estimator?`,o,a:i,ex:e[i]}},
+()=>{const y0=R(1995,2010),y1=y0+R(8,19),T=R(20000,90000),yr=y1-y0+1;return{q:`A crew removed ${T.toLocaleString('en-US')} tons of sludge and soil from a contaminated site between ${y0} and ${y1} (counting both end years). What was the mean number of tons removed per year? (Round to 1 decimal.)`,a:+(T/yr).toFixed(1),tol:1,ex:`Mean tons removed per year:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:`${T} / ${yr}`,out:F(T/yr,2)}]})}`}},
+()=>{const pr=R(55,150)*10000,sq=R(20,70)*100;return{q:`A ${sq.toLocaleString('en-US')}-square-foot Mahwah house sold for $${pr.toLocaleString('en-US')}. What was the price per square foot? (Round to the nearest dollar.)`,a:Math.round(pr/sq),tol:1,ex:`Price per square foot:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:`${pr} / ${sq}`,out:F(pr/sq,2)}]})}`}},
+()=>{const o=R(100,400)*100,pc=R(10,45),nw=o*(100-pc)/100;return{q:`A resident was originally awarded $${o.toLocaleString('en-US')} in a settlement but ended up with about $${nw.toLocaleString('en-US')}. By what percent did the payout drop?`,a:pc,tol:1,ex:`Percent drop = (old &minus; new) / old &times; 100:${dShot({badge:"Expression View",rows:[{dot:"blue",expr:`(${o} &minus; ${nw}) / ${o} &middot; 100`,out:String(pc)}]})}`}}
+];
+
+let total=0,answered=0,score=0;S.forEach(s=>total+=s.q.length);
+const root=document.getElementById('cases');let n=0;
+function upd(){document.getElementById('prog').textContent=answered+" / "+total+" answered";document.getElementById('score').textContent="First-try score: "+score;
+if(answered===total){document.getElementById('final').classList.add('show');document.getElementById('fs').textContent=score+" / "+total}}
+function dGrid(w,h,xTicks,yMaxLabel){
+  let g=`<rect x="0" y="0" width="${w}" height="${h}" fill="#ffffff"/>`;
+  for(let x=20;x<w;x+=22) g+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#f0f2f5" stroke-width="1"/>`;
+  for(let y=14;y<h;y+=22) g+=`<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#f0f2f5" stroke-width="1"/>`;
+  const ay=h-20, ax=26;
+  g+=`<line x1="0" y1="${ay}" x2="${w}" y2="${ay}" stroke="#6b7280" stroke-width="1.3"/>`;
+  g+=`<line x1="${ax}" y1="0" x2="${ax}" y2="${h}" stroke="#6b7280" stroke-width="1.3"/>`;
+  if(yMaxLabel) g+=`<text x="${ax-4}" y="14" text-anchor="end" font-size="9" fill="#6b7280">${yMaxLabel}</text>`;
+  if(xTicks){
+    xTicks.forEach(t=>{
+      g+=`<line x1="${t[0]}" y1="${ay-3}" x2="${t[0]}" y2="${ay+3}" stroke="#6b7280" stroke-width="1"/>`;
+      g+=`<text x="${t[0]}" y="${ay+12}" text-anchor="middle" font-size="9.5" fill="#374151" font-weight="${t[2]?'700':'400'}">${t[1]}</text>`;
+    });
+  }
+  return g;
+}
+
+function dPlotDiscrete(xs,ps,mu,sd){
+  const w=265,h=155,ay=h-20,ax=26;
+  const maxP=Math.max(...ps,0.5);
+  const xMin=Math.min(...xs), xMax=Math.max(...xs);
+  const span=Math.max(xMax-xMin,1);
+  const mapX=x=>ax+24+((x-xMin)/span)*(w-ax-52);
+  const mapY=p=>ay-(p/(maxP*1.18))*(ay-22);
+  const ticks=xs.map(x=>[mapX(x),String(x),false]);
+  let s=`<svg width="100%" viewBox="0 0 ${w} ${h}" style="max-width:280px">`+dGrid(w,h,ticks,F(maxP,1));
+  const mx=mapX(mu);
+  s+=`<line x1="${mx}" y1="12" x2="${mx}" y2="${ay}" stroke="#c74440" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=`<rect x="${Math.min(mx+3,w-64)}" y="11" width="60" height="14" rx="2" fill="rgba(255,255,255,0.88)"/>`;
+  s+=`<text x="${Math.min(mx+6,w-61)}" y="21" font-size="9.5" fill="#c74440" font-weight="700">m = ${F(mu,2)}</text>`;
+  xs.forEach((x,i)=>{
+    const cx=mapX(x), cy=mapY(ps[i]);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${ay}" stroke="#2d70b3" stroke-width="2" stroke-opacity="0.45"/>`;
+    s+=`<circle cx="${cx}" cy="${cy}" r="4.2" fill="#2d70b3"/>`;
+  });
+  return s+`</svg>`;
+}
+
+function dPlotBinom(n,p,lo,hi){
+  const w=265,h=155,ay=h-20,ax=22;
+  const probs=[];for(let k=0;k<=n;k++)probs.push(C(n,k)*(p**k)*((1-p)**(n-k)));
+  const maxP=Math.max(...probs,0.15);
+  const mapX=k=>ax+12+(k/Math.max(n,1))*(w-ax-24);
+  const mapY=pr=>ay-(pr/(maxP*1.2))*(ay-22);
+  const step=n<=10?1:2;
+  const ticks=[];for(let k=0;k<=n;k+=step)ticks.push([mapX(k),String(k),k>=lo&&k<=hi]);
+  let s=`<svg width="100%" viewBox="0 0 ${w} ${h}" style="max-width:280px">`+dGrid(w,h,ticks,'');
+  for(let k=0;k<=n;k++){
+    const cx=mapX(k), cy=mapY(probs[k]), inR=(k>=lo&&k<=hi);
+    if(inR) s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${ay}" stroke="#2d70b3" stroke-width="2.2"/>`;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${n>12?2.8:3.4}" fill="${inR?'#2d70b3':'#fff'}" stroke="#2d70b3" stroke-width="1.5"/>`;
+  }
+  s+=`<text x="${w-8}" y="16" text-anchor="end" font-size="9.5" fill="#2d70b3" font-weight="700">${lo===hi?`P(X=${lo})`:`P(${lo} ≤ X ≤ ${hi})`}</text>`;
+  return s+`</svg>`;
+}
+
+function dPlotNormal(mu,sd,xCut,mode,labelTxt){
+  const w=265,h=155,ay=h-20;
+  const mapX=z=>138+z*34;
+  const pdf=z=>Math.exp(-0.5*z*z);
+  const mapY=z=>ay-pdf(z)*(ay-28);
+  const zCut=(xCut-mu)/sd;
+  const zClamp=Math.max(-3.1,Math.min(3.1,zCut));
+  const ticks=[[mapX(0),F(mu,1),false],[mapX(zClamp),F(xCut,2),true]];
+  let s=`<svg width="100%" viewBox="0 0 ${w} ${h}" style="max-width:280px">`+dGrid(w,h,ticks,'');
+  // Shaded area
+  let pathShade='';
+  if(mode==='left'){
+    pathShade=`M ${mapX(-3.2)} ${ay} `;
+    for(let z=-3.2;z<=zClamp;z+=0.08) pathShade+=`L ${mapX(z).toFixed(1)} ${mapY(z).toFixed(1)} `;
+    pathShade+=`L ${mapX(zClamp).toFixed(1)} ${ay} Z`;
+  } else {
+    pathShade=`M ${mapX(zClamp).toFixed(1)} ${ay} `;
+    for(let z=zClamp;z<=3.2;z+=0.08) pathShade+=`L ${mapX(z).toFixed(1)} ${mapY(z).toFixed(1)} `;
+    pathShade+=`L ${mapX(3.2)} ${ay} Z`;
+  }
+  s+=`<path d="${pathShade}" fill="rgba(45,112,179,0.35)"/>`;
+  let curve=`M ${mapX(-3.2)} ${mapY(-3.2).toFixed(1)} `;
+  for(let z=-3.2;z<=3.2;z+=0.08) curve+=`L ${mapX(z).toFixed(1)} ${mapY(z).toFixed(1)} `;
+  s+=`<path d="${curve}" fill="none" stroke="#2d70b3" stroke-width="2"/>`;
+  s+=`<line x1="${mapX(zClamp)}" y1="${mapY(zClamp)}" x2="${mapX(zClamp)}" y2="${ay}" stroke="#c74440" stroke-width="1.5"/>`;
+  s+=`<circle cx="${mapX(zClamp)}" cy="${mapY(zClamp)}" r="3.5" fill="#c74440"/>`;
+  if(labelTxt) s+=`<text x="${w-8}" y="16" text-anchor="end" font-size="9.5" fill="#2d70b3" font-weight="700">${labelTxt}</text>`;
+  return s+`</svg>`;
+}
+
+function dShot(cfg){
+  const rowsHtml=cfg.rows.map((r,i)=>{
+    const dotCls=r.dot||'blue';
+    const isActive=(i===0 && cfg.distCard);
+    let body='';
+    if(r.table){
+      const trs=r.table.rows.map(pair=>`<tr><td>${pair[0]}</td><td>${pair[1]}</td></tr>`).join('');
+      body=`<table class="d-shot-table"><thead><tr><th>x<sub>1</sub></th><th>y<sub>1</sub></th></tr></thead><tbody>${trs}</tbody></table>`;
+    } else if(r.dist){
+      const d=r.dist;
+      const reg=d.region||'Inner';
+      const tabs=['Inner','Outer','Left','Right'].map(t=>`<span class="${t===reg?'on':''}">${t}</span>`).join('');
+      const sumRows=(d.summary||[]).map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('');
+      body=`<div class="d-shot-card-box">
+        <div class="d-shot-fn">${r.expr}</div>
+        ${d.sub?`<div class="d-shot-sublbl">${d.sub}</div>`:''}
+        <div class="d-sec-hdr">&#9662; Cumulative Probability</div>
+        <div class="d-region-lbl">Region</div>
+        <div class="d-region-tabs">${tabs}</div>
+        <div class="d-cdf-line">${
+          reg==='Right'
+            ? `<i>P</i>(<i>x</i> &ge; <span class="d-cdf-box">${d.lo}</span>) = <span class="d-cdf-val">${d.prob} &#9662;</span>`
+            : reg==='Left'
+              ? `<i>P</i>(<i>x</i> &le; <span class="d-cdf-box">${d.hi}</span>) = <span class="d-cdf-val">${d.prob} &#9662;</span>`
+              : reg==='Outer'
+                ? `<i>P</i>(<i>x</i> &le; <span class="d-cdf-box">${d.lo}</span> or <i>x</i> &ge; <span class="d-cdf-box">${d.hi}</span>) = <span class="d-cdf-val">${d.prob} &#9662;</span>`
+                : `<i>P</i>(<span class="d-cdf-box">${d.lo}</span> &le; <i>x</i> &le; <span class="d-cdf-box">${d.hi}</span>) = <span class="d-cdf-val">${d.prob} &#9662;</span>`
+        }</div>
+        <div class="d-sec-hdr">&#9662; Summary</div>
+        <table class="d-sum-tbl"><tbody>${sumRows}</tbody></table>
+      </div>`;
+    } else {
+      body=`<div class="d-shot-expr">${r.expr}</div>`;
+      if(r.cdf){
+        body+=`<div class="d-shot-cdf"><div class="d-shot-cdf-chk"><span class="d-shot-chkbox">&#10003;</span> Find Cumulative Probability (CDF)</div><div class="d-shot-bounds"><span>Min: <span class="d-shot-inp">${r.cdf[0]}</span></span><span>Max: <span class="d-shot-inp">${r.cdf[1]}</span></span></div></div>`;
+      }
+      if(r.out!==undefined && r.out!==''){
+        body+=`<div class="d-shot-out-wrap"><span class="d-shot-out">= ${r.out}</span></div>`;
+      }
+    }
+    return `<div class="d-shot-row ${isActive?'active':''}"><div class="d-shot-gutter"><span>${i+1}</span><span class="d-dot ${dotCls}">${r.table?'&#9638;':'~'}</span></div><div class="d-shot-cell">${body}</div></div>`;
+  }).join('');
+  const plotBlock=cfg.plot?`<div class="d-shot-plot">${cfg.plot}</div>`:'';
+  return `<div class="d-shot"><div class="d-shot-hdr"><span class="d-logo"><span>&#9776;</span><span>desmos</span><span style="opacity:.65;font-weight:400">| Graphing Calculator</span></span><span class="d-pill-btn">${cfg.badge||'Desmos Screenshot'}</span></div><div class="d-shot-main"><div class="d-shot-list"><div class="d-shot-subhdr"><span><b>+</b></span><span>&#8630;</span><span>&#8631;</span><span style="margin-left:auto">&#9881;</span></div>${rowsHtml}</div>${plotBlock}</div></div>`;
+}
+function fb(box,ok,ex){box.className='fb '+(ok?'ok':'no');box.innerHTML=(ok?'Correct. ':'Not quite. Try again.')+(ok?'<div class="ex">'+ex+'</div>':'')}
+function build(d,q,orig,idx,st,oq){
+ d.innerHTML='';const h=document.createElement('div');h.innerHTML='<span class="qn">'+idx+'.</span> '+(orig?'':'<span class="tag">Practice variant</span> ')+q.q;d.appendChild(h);
+ let done=false;const box=document.createElement('div');
+ function result(ok){if(orig){if(st.done)return;if(st.first){st.first=false;if(ok)score++}if(ok){st.done=true;answered++}upd()}else if(ok)done=true}
+ if(q.o){q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{if(orig?st.done:done)return;const ok=i===q.a;b.classList.add(ok?'right':'wrong');fb(box,ok,q.ex);result(ok)};d.appendChild(b)})}
+ else{const p=document.createElement('div');p.style.marginTop='6px';p.innerHTML='<input class="num" type="text" inputmode="decimal" placeholder="Your answer"><button class="chk">Check</button>';const inp=p.querySelector('input');const go=()=>{if(orig?st.done:done)return;const v=parseFloat(inp.value);if(isNaN(v))return;const ok=Math.abs(v-q.a)<=q.tol;fb(box,ok,q.ex);result(ok)};p.querySelector('button').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};d.appendChild(p)}
+ d.appendChild(box);
+ const sa=document.createElement('button');sa.className='more';sa.textContent='Show answer';
+ sa.onclick=()=>{
+   if(orig?st.done:done)return;
+   if(q.o){
+     const opts=d.querySelectorAll('.opt');
+     if(opts[q.a])opts[q.a].classList.add('right');
+   }else{
+     const inp=d.querySelector('input.num');
+     if(inp)inp.value=q.a;
+   }
+   box.className='fb ok';
+   box.innerHTML='Answer: <b>'+(q.o?q.o[q.a]:q.a)+'</b><div class="ex">'+q.ex+'</div>';
+   result(true);
+ };
+ d.appendChild(sa);
+ const m=document.createElement('button');m.className='more';m.textContent='Try another example ↻';m.onclick=()=>build(d,G[idx-1](),false,idx,st,oq);d.appendChild(m);
+ if(!orig){const b=document.createElement('button');b.className='more';b.textContent='Back to the original';b.onclick=()=>build(d,oq,true,idx,st,oq);d.appendChild(b)}
+}
+S.forEach(s=>{const sec=document.createElement('section');sec.innerHTML='<h2>'+s.t+'</h2><div class="mw"><b>Mahwah Wire:</b> '+s.m+'</div><details><summary>Quick Notes &amp; Desmos Visual Guide</summary>'+s.n+'</details>';
+s.q.forEach(q=>{n++;const d=document.createElement('div');d.className='q';build(d,q,true,n,{first:true,done:false},q);sec.appendChild(d)});root.appendChild(sec)});
+upd();
+</script></body></html>
